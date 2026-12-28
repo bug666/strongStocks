@@ -1,0 +1,210 @@
+<title>Volume Pivot Screen &middot; 2026-12-28</title>
+<meta name="description" content="Daily Hawkeye screen: >$20 stocks with two or more consecutive weeks of above-average volume near their breakout pivot.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --ground:#f3f4f6; --panel:#ffffff; --panel-2:#f8f9fb;
+  --ink:#1a1f28; --ink-2:#5a6675; --ink-3:#8b95a3;
+  --hair:#e2e5ea; --hair-2:#eceef2;
+  --accent:#b0812f; --accent-soft:#f0e4cd;
+  --up:#137a45; --down:#c23b2c;
+  --vol:#c3c9d2; --vol-hot:#3f7fa6;
+  --pivot:#b0812f;
+  --shadow:0 1px 2px rgba(20,26,38,.05),0 8px 24px -12px rgba(20,26,38,.12);
+}
+:root:not([data-theme="light"]) {}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0d1117; --panel:#161b22; --panel-2:#1b212a;
+    --ink:#e6edf3; --ink-2:#9aa5b1; --ink-3:#6b7684;
+    --hair:#262d38; --hair-2:#20262f;
+    --accent:#d6a75a; --accent-soft:#33291a;
+    --up:#3fb950; --down:#e5534b;
+    --vol:#39424e; --vol-hot:#4a8fb8;
+    --pivot:#d6a75a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"] {
+  --ground:#0d1117; --panel:#161b22; --panel-2:#1b212a;
+  --ink:#e6edf3; --ink-2:#9aa5b1; --ink-3:#6b7684;
+  --hair:#262d38; --hair-2:#20262f;
+  --accent:#d6a75a; --accent-soft:#33291a;
+  --up:#3fb950; --down:#e5534b;
+  --vol:#39424e; --vol-hot:#4a8fb8;
+  --pivot:#d6a75a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.55);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+.wrap { max-width:1080px; margin:0 auto; padding:40px 24px 72px; }
+header { border-bottom:1px solid var(--hair); padding-bottom:22px; margin-bottom:8px; }
+h1 {
+  font-size:26px; font-weight:600; letter-spacing:-.01em; margin:0 0 6px;
+  text-wrap:balance;
+}
+.lede { color:var(--ink-2); font-size:14px; max-width:60ch; margin:0 0 18px; }
+.meta {
+  display:flex; flex-wrap:wrap; gap:6px 22px; font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3);
+}
+.meta b { color:var(--ink-2); font-weight:500; }
+.kind { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--accent); margin:0 0 10px; }
+.arch {
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11px;
+}
+.arch .archlbl { text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3);
+  align-self:center; margin-right:4px; }
+.arch a {
+  color:var(--ink-2); text-decoration:none; padding:2px 7px; border-radius:6px;
+  border:1px solid var(--hair); background:var(--panel);
+}
+.arch a:hover { border-color:var(--ink-3); color:var(--ink); }
+.arch a.on { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+.arch a .ac { color:var(--ink-3); }
+.arch a.on .ac { color:var(--accent); }
+section { margin-top:40px; }
+.dash { margin-top:28px; }
+.dashchart-wrap { overflow-x:auto; margin:14px 0 18px; }
+svg.dashchart { width:100%; min-width:420px; height:120px; display:block; }
+svg.dashchart .b { shape-rendering:crispEdges; }
+svg.dashchart .b.watch { fill:var(--vol); }
+svg.dashchart .b.fire { fill:var(--accent); }
+svg.dashchart .b.watch.on { fill:var(--vol-hot); }
+svg.dashchart .b.fire.on { fill:var(--accent); }
+svg.dashchart .xl { font-family:"IBM Plex Mono",monospace; font-size:9px; fill:var(--ink-3); }
+.dtab { width:100%; border-collapse:collapse; font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px; font-variant-numeric:tabular-nums; }
+.dtab th { text-align:left; font-weight:500; text-transform:uppercase; letter-spacing:.06em;
+  font-size:10px; color:var(--ink-3); padding:6px 10px; border-bottom:1px solid var(--hair); }
+.dtab td { padding:6px 10px; border-bottom:1px solid var(--hair-2); color:var(--ink-2); }
+.dtab td a { color:var(--ink); text-decoration:none; }
+.dtab td a:hover { color:var(--accent); text-decoration:underline; }
+.dtab .num { text-align:right; }
+.dtab td.fire { color:var(--accent); font-weight:600; }
+.dtab td.watch { color:var(--vol-hot); }
+.dtab td.built { color:var(--ink-3); font-size:11px; }
+.dtab tr.on td { background:var(--accent-soft); }
+h2 {
+  font-size:13px; text-transform:uppercase; letter-spacing:.09em; font-weight:600;
+  color:var(--ink); margin:0 0 4px; display:flex; align-items:center; gap:10px;
+}
+h2 .count {
+  font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--accent);
+  border:1px solid var(--accent-soft); background:var(--accent-soft); border-radius:999px;
+  padding:1px 8px; letter-spacing:.02em;
+}
+.shdr { color:var(--ink-2); font-size:12.5px; margin:0 0 18px; }
+.shdr em { color:var(--ink); font-style:normal; font-weight:600; }
+.empty, .nochart { color:var(--ink-3); font-size:13px; font-style:italic; }
+.note { margin-top:26px; font-size:11.5px; color:var(--ink-3); font-style:italic; }
+.card {
+  display:grid; grid-template-columns:290px 1fr; gap:0;
+  background:var(--panel); border:1px solid var(--hair); border-radius:10px;
+  box-shadow:var(--shadow); overflow:hidden; margin-bottom:14px;
+}
+.readout { padding:16px 18px; border-right:1px solid var(--hair); }
+.idline { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.tkr { font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:18px; letter-spacing:.02em; }
+.px { font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+.chg { font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:500; font-variant-numeric:tabular-nums; }
+.chg.up { color:var(--up); }
+.chg.down { color:var(--down); }
+.nm { font-size:13px; margin-top:6px; color:var(--ink); }
+.sec { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); margin-top:2px; }
+.metrics {
+  display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:14px;
+  background:var(--hair-2); border:1px solid var(--hair-2); border-radius:7px; overflow:hidden;
+}
+.m { background:var(--panel-2); padding:7px 9px; display:flex; flex-direction:column; gap:1px; }
+.mk { font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); }
+.mv { font-family:"IBM Plex Mono",monospace; font-size:13px; font-variant-numeric:tabular-nums; color:var(--ink); }
+.mv.hot { color:var(--vol-hot); font-weight:600; }
+.mv.at { color:var(--up); font-weight:600; }
+.mv.near { color:var(--accent); }
+.mv.far { color:var(--ink-2); }
+.pats { margin-top:12px; font-size:10.5px; color:var(--ink-3); line-height:1.45; }
+.chartwrap { padding:14px 16px; min-width:0; display:flex; align-items:center; gap:16px; }
+.sparkcol { flex:1; min-width:0; }
+.sparklbl { font-family:"IBM Plex Mono",monospace; font-size:9.5px; color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+svg.spark { width:100%; height:225px; display:block; overflow:visible; }
+svg.spark .ob { fill:none; stroke-width:1.3; stroke-linecap:butt; shape-rendering:crispEdges; }
+svg.spark .ob.up { stroke:var(--up); }
+svg.spark .ob.dn { stroke:var(--down); }
+svg.spark .vb { fill:var(--vol); }
+svg.spark .vb.hot { fill:var(--vol-hot); }
+svg.spark .pivot { stroke:var(--pivot); stroke-width:1; stroke-dasharray:3 3; opacity:.8; }
+svg.spark .pivlab, svg.spark .plab { font-family:"IBM Plex Mono",monospace; font-size:9px; fill:var(--ink-3); }
+svg.spark .plab { fill:var(--ink-2); }
+svg.spark .xt { font-family:"IBM Plex Mono",monospace; font-size:9px; fill:var(--ink-3); }
+footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--hair); font-size:11.5px; color:var(--ink-3); }
+footer code { font-family:"IBM Plex Mono",monospace; background:var(--panel-2); padding:1px 5px; border-radius:4px; }
+@media (max-width:720px) {
+  .card { grid-template-columns:1fr; }
+  .readout { border-right:none; border-bottom:1px solid var(--hair); }
+  .chartwrap { flex-direction:column; align-items:stretch; }
+}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="kind">Archived scan &middot; 2026-12-28</p>
+  <h1>Volume Pivot Screen</h1>
+  <p class="lede">Stocks over $20 with at least two consecutive weeks of above-average volume,
+  sitting near their breakout pivot. Rebuilt each weekday around noon Central from Hawkeye's scan.</p>
+  <div class="meta">
+    <span><b>scan data:</b> 2026-12-28</span>
+    <span><b>hawkeye ran:</b> 2026-12-28 18:45 UTC</span>
+    <span><b>page built:</b> 2026-12-28 20:00 UTC</span>
+    <span><b>universe:</b> –</span>
+    <span><b>hits:</b> 1 + 0 watch</span>
+  </div>
+</header>
+<nav class='arch'><span class='archlbl'>Daily archive</span><a href='./index.html'>&larr; dashboard</a><a href='./2026-12-28.html' class='on'>2026-12-28<span class='ac'> 1+0</span></a><a href='./2026-12-24.html'>2026-12-24<span class='ac'> 11+1</span></a><a href='./2026-12-23.html'>2026-12-23<span class='ac'> 13+16</span></a><a href='./2026-12-22.html'>2026-12-22<span class='ac'> 22+19</span></a><a href='./2026-12-21.html'>2026-12-21<span class='ac'> 28+31</span></a><a href='./2026-12-17.html'>2026-12-17<span class='ac'> 21+22</span></a><a href='./2026-12-16.html'>2026-12-16<span class='ac'> 19+20</span></a><a href='./2026-12-15.html'>2026-12-15<span class='ac'> 19+17</span></a><a href='./2026-12-14.html'>2026-12-14<span class='ac'> 17+19</span></a><a href='./2026-12-11.html'>2026-12-11<span class='ac'> 20+13</span></a><a href='./2026-12-10.html'>2026-12-10<span class='ac'> 12+13</span></a><a href='./2026-12-09.html'>2026-12-09<span class='ac'> 16+15</span></a><a href='./2026-12-08.html'>2026-12-08<span class='ac'> 16+16</span></a><a href='./2026-12-07.html'>2026-12-07<span class='ac'> 14+16</span></a><a href='./2026-12-04.html'>2026-12-04<span class='ac'> 10+30</span></a><a href='./2026-12-03.html'>2026-12-03<span class='ac'> 9+8</span></a><a href='./2026-12-02.html'>2026-12-02<span class='ac'> 6+5</span></a><a href='./2026-12-01.html'>2026-12-01<span class='ac'> 5+5</span></a><a href='./2026-11-30.html'>2026-11-30<span class='ac'> 6+8</span></a><a href='./2026-11-25.html'>2026-11-25<span class='ac'> 7+14</span></a><a href='./2026-11-24.html'>2026-11-24<span class='ac'> 9+17</span></a><a href='./2026-11-23.html'>2026-11-23<span class='ac'> 10+10</span></a><a href='./2026-11-20.html'>2026-11-20<span class='ac'> 11+7</span></a><a href='./2026-11-19.html'>2026-11-19<span class='ac'> 12+8</span></a><a href='./2026-11-18.html'>2026-11-18<span class='ac'> 14+12</span></a><a href='./2026-11-17.html'>2026-11-17<span class='ac'> 21+6</span></a><a href='./2026-11-16.html'>2026-11-16<span class='ac'> 24+8</span></a><a href='./2026-11-13.html'>2026-11-13<span class='ac'> 28+9</span></a><a href='./2026-11-12.html'>2026-11-12<span class='ac'> 30+18</span></a><a href='./2026-11-11.html'>2026-11-11<span class='ac'> 51+44</span></a><a href='./2026-11-10.html'>2026-11-10<span class='ac'> 51+71</span></a><a href='./2026-11-09.html'>2026-11-09<span class='ac'> 46+63</span></a><a href='./2026-11-06.html'>2026-11-06<span class='ac'> 36+54</span></a><a href='./2026-11-05.html'>2026-11-05<span class='ac'> 34+54</span></a><a href='./2026-11-04.html'>2026-11-04<span class='ac'> 33+65</span></a><a href='./2026-11-03.html'>2026-11-03<span class='ac'> 23+36</span></a><a href='./2026-11-02.html'>2026-11-02<span class='ac'> 18+35</span></a><a href='./2026-10-30.html'>2026-10-30<span class='ac'> 21+29</span></a><a href='./2026-10-29.html'>2026-10-29<span class='ac'> 22+32</span></a><a href='./2026-10-28.html'>2026-10-28<span class='ac'> 18+31</span></a><a href='./2026-10-27.html'>2026-10-27<span class='ac'> 20+21</span></a><a href='./2026-10-26.html'>2026-10-26<span class='ac'> 19+24</span></a><a href='./2026-10-23.html'>2026-10-23<span class='ac'> 13+23</span></a><a href='./2026-10-22.html'>2026-10-22<span class='ac'> 17+20</span></a><a href='./2026-10-21.html'>2026-10-21<span class='ac'> 14+22</span></a><a href='./2026-10-20.html'>2026-10-20<span class='ac'> 15+21</span></a><a href='./2026-10-19.html'>2026-10-19<span class='ac'> 12+12</span></a><a href='./2026-10-16.html'>2026-10-16<span class='ac'> 19+7</span></a><a href='./2026-10-15.html'>2026-10-15<span class='ac'> 22+10</span></a><a href='./2026-10-14.html'>2026-10-14<span class='ac'> 21+9</span></a><a href='./2026-10-13.html'>2026-10-13<span class='ac'> 21+11</span></a><a href='./2026-10-12.html'>2026-10-12<span class='ac'> 23+13</span></a><a href='./2026-10-09.html'>2026-10-09<span class='ac'> 13+20</span></a><a href='./2026-10-08.html'>2026-10-08<span class='ac'> 11+18</span></a><a href='./2026-10-07.html'>2026-10-07<span class='ac'> 15+17</span></a><a href='./2026-10-06.html'>2026-10-06<span class='ac'> 13+9</span></a><a href='./2026-10-05.html'>2026-10-05<span class='ac'> 17+21</span></a><a href='./2026-10-02.html'>2026-10-02<span class='ac'> 17+13</span></a><a href='./2026-10-01.html'>2026-10-01<span class='ac'> 17+8</span></a><a href='./2026-09-30.html'>2026-09-30<span class='ac'> 24+9</span></a><a href='./2026-09-29.html'>2026-09-29<span class='ac'> 21+10</span></a><a href='./2026-09-28.html'>2026-09-28<span class='ac'> 27+6</span></a><a href='./2026-09-25.html'>2026-09-25<span class='ac'> 26+9</span></a><a href='./2026-09-24.html'>2026-09-24<span class='ac'> 25+30</span></a><a href='./2026-09-21.html'>2026-09-21<span class='ac'> 12+28</span></a><a href='./2026-09-18.html'>2026-09-18<span class='ac'> 14+11</span></a><a href='./2026-09-17.html'>2026-09-17<span class='ac'> 16+25</span></a><a href='./2026-09-16.html'>2026-09-16<span class='ac'> 11+23</span></a><a href='./2026-09-15.html'>2026-09-15<span class='ac'> 14+20</span></a><a href='./2026-09-14.html'>2026-09-14<span class='ac'> 16+12</span></a><a href='./2026-09-11.html'>2026-09-11<span class='ac'> 2+4</span></a><a href='./2026-09-10.html'>2026-09-10<span class='ac'> 7+9</span></a><a href='./2026-09-09.html'>2026-09-09<span class='ac'> 11+14</span></a><a href='./2026-09-08.html'>2026-09-08<span class='ac'> 6+7</span></a><a href='./2026-09-04.html'>2026-09-04<span class='ac'> 7+9</span></a><a href='./2026-09-03.html'>2026-09-03<span class='ac'> 6+10</span></a><a href='./2026-09-02.html'>2026-09-02<span class='ac'> 12+13</span></a><a href='./2026-09-01.html'>2026-09-01<span class='ac'> 6+8</span></a><a href='./2026-08-31.html'>2026-08-31<span class='ac'> 2+5</span></a><a href='./2026-08-28.html'>2026-08-28<span class='ac'> 0+4</span></a></nav>
+<section><h2>Multi-week volume surge <span class='count'>1</span></h2><p class='shdr'>At least 2 consecutive weeks with average volume &#8805; 1.5&#215; the ~10-week baseline.</p><article class="card">
+  <div class="readout">
+    <div class="idline">
+      <span class="tkr">SIF</span>
+      <span class="px">$31.81</span>
+      <span class="chg down">-0.14%</span>
+    </div>
+    <div class="nm">SIFCO Industries Inc</div>
+    <div class="sec">Industrials</div>
+    <div class="metrics"><div class='m'><span class='mk'>weeks ≥ 1.5×</span><span class='mv hot'>3</span></div><div class='m'><span class='mk'>last-day pop</span><span class='mv '>0.12×</span></div><div class='m'><span class='mk'>this week</span><span class='mv hot'>7.10×</span></div><div class='m'><span class='mk'>1 wk ago</span><span class='mv hot'>1.99×</span></div><div class='m'><span class='mk'>2 wks ago</span><span class='mv hot'>2.37×</span></div><div class='m'><span class='mk'>from pivot</span><span class='mv at'>-0.5%</span></div><div class='m'><span class='mk'>from 52w high</span><span class='mv '>-0.3%</span></div><div class='m'><span class='mk'>RS rank</span><span class='mv '>–</span></div></div>
+    <div class="pats">52-Week High Breakout</div>
+  </div>
+  <div class="chartwrap">
+    <div class="sparkcol"><div class="sparklbl">weekly &middot; ~1yr</div><svg viewBox="0 0 620 200" class="spark" preserveAspectRatio="none" role="img" aria-label="OHLC price and volume, last 51 weeks">
+  <g class="vols"><rect class='vb' x='2.5' y='198.6' width='6.9' height='1.4' rx='1'/><rect class='vb' x='13.9' y='190.3' width='6.9' height='9.7' rx='1'/><rect class='vb' x='25.3' y='197.4' width='6.9' height='2.6' rx='1'/><rect class='vb' x='36.7' y='198.4' width='6.9' height='1.6' rx='1'/><rect class='vb' x='48.1' y='198.3' width='6.9' height='1.7' rx='1'/><rect class='vb' x='59.5' y='198.5' width='6.9' height='1.5' rx='1'/><rect class='vb hot' x='70.9' y='177.5' width='6.9' height='22.5' rx='1'/><rect class='vb hot' x='82.3' y='157.3' width='6.9' height='42.7' rx='1'/><rect class='vb hot' x='93.7' y='173.8' width='6.9' height='26.2' rx='1'/><rect class='vb' x='105.1' y='185.9' width='6.9' height='14.1' rx='1'/><rect class='vb' x='116.5' y='192.4' width='6.9' height='7.6' rx='1'/><rect class='vb hot' x='127.9' y='182.9' width='6.9' height='17.1' rx='1'/><rect class='vb hot' x='139.3' y='180.9' width='6.9' height='19.1' rx='1'/><rect class='vb' x='150.7' y='188.3' width='6.9' height='11.7' rx='1'/><rect class='vb' x='162.1' y='188.9' width='6.9' height='11.1' rx='1'/><rect class='vb hot' x='173.5' y='184.6' width='6.9' height='15.4' rx='1'/><rect class='vb' x='184.9' y='191.7' width='6.9' height='8.3' rx='1'/><rect class='vb' x='196.3' y='189.7' width='6.9' height='10.3' rx='1'/><rect class='vb hot' x='207.7' y='179.6' width='6.9' height='20.4' rx='1'/><rect class='vb hot' x='219.1' y='180.4' width='6.9' height='19.6' rx='1'/><rect class='vb' x='230.5' y='187.5' width='6.9' height='12.5' rx='1'/><rect class='vb hot' x='241.9' y='178.6' width='6.9' height='21.4' rx='1'/><rect class='vb' x='253.3' y='189.2' width='6.9' height='10.8' rx='1'/><rect class='vb' x='264.7' y='188.3' width='6.9' height='11.7' rx='1'/><rect class='vb hot' x='276.1' y='183.6' width='6.9' height='16.4' rx='1'/><rect class='vb hot' x='287.5' y='184.8' width='6.9' height='15.2' rx='1'/><rect class='vb hot' x='298.9' y='154.2' width='6.9' height='45.8' rx='1'/><rect class='vb hot' x='310.3' y='182.7' width='6.9' height='17.3' rx='1'/><rect class='vb hot' x='321.7' y='182.5' width='6.9' height='17.5' rx='1'/><rect class='vb hot' x='333.1' y='179.8' width='6.9' height='20.2' rx='1'/><rect class='vb hot' x='344.5' y='182.8' width='6.9' height='17.2' rx='1'/><rect class='vb hot' x='355.9' y='142.0' width='6.9' height='58.0' rx='1'/><rect class='vb hot' x='367.3' y='168.2' width='6.9' height='31.8' rx='1'/><rect class='vb' x='378.7' y='187.3' width='6.9' height='12.7' rx='1'/><rect class='vb hot' x='390.1' y='182.1' width='6.9' height='17.9' rx='1'/><rect class='vb' x='401.5' y='189.5' width='6.9' height='10.5' rx='1'/><rect class='vb' x='412.9' y='190.1' width='6.9' height='9.9' rx='1'/><rect class='vb' x='424.3' y='190.1' width='6.9' height='9.9' rx='1'/><rect class='vb' x='435.7' y='194.8' width='6.9' height='5.2' rx='1'/><rect class='vb' x='447.1' y='194.4' width='6.9' height='5.6' rx='1'/><rect class='vb' x='458.5' y='189.0' width='6.9' height='11.0' rx='1'/><rect class='vb' x='469.9' y='192.5' width='6.9' height='7.5' rx='1'/><rect class='vb' x='481.3' y='193.3' width='6.9' height='6.7' rx='1'/><rect class='vb hot' x='492.7' y='184.7' width='6.9' height='15.3' rx='1'/><rect class='vb' x='504.1' y='187.5' width='6.9' height='12.5' rx='1'/><rect class='vb hot' x='515.5' y='184.5' width='6.9' height='15.5' rx='1'/><rect class='vb hot' x='526.9' y='178.9' width='6.9' height='21.1' rx='1'/><rect class='vb' x='538.3' y='188.3' width='6.9' height='11.7' rx='1'/><rect class='vb hot' x='549.7' y='177.1' width='6.9' height='22.9' rx='1'/><rect class='vb hot' x='561.1' y='180.7' width='6.9' height='19.3' rx='1'/><rect class='vb hot' x='572.5' y='142.0' width='6.9' height='58.0' rx='1'/></g>
+  <line class='pivot' x1='6' y1='8.0' x2='576' y2='8.0'/><text class='pivlab' x='579' y='11.0'>pivot 31.98</text>
+  <g class="obars"><path class='ob dn' d='M6.0 125.2V126.6M2.9 125.2H6.0M6.0 125.7H9.1'/><path class='ob up' d='M17.4 121.4V128.0M14.3 125.2H17.4M17.4 125.0H20.5'/><path class='ob up' d='M28.8 121.5V125.5M25.7 125.1H28.8M28.8 122.3H31.9'/><path class='ob up' d='M40.2 121.3V123.4M37.1 123.0H40.2M40.2 122.6H43.3'/><path class='ob up' d='M51.6 120.8V122.5M48.5 122.0H51.6M51.6 120.8H54.7'/><path class='ob dn' d='M63.0 120.8V123.0M59.9 121.2H63.0M63.0 122.3H66.1'/><path class='ob up' d='M74.4 107.5V122.4M71.3 121.2H74.4M74.4 110.4H77.5'/><path class='ob up' d='M85.8 90.3V111.3M82.7 109.3H85.8M85.8 95.2H88.9'/><path class='ob up' d='M97.2 84.2V96.1M94.1 95.6H97.2M97.2 86.0H100.3'/><path class='ob dn' d='M108.6 83.2V92.0M105.5 86.2H108.6M108.6 87.1H111.7'/><path class='ob up' d='M120.0 83.8V94.1M116.9 88.8H120.0M120.0 86.8H123.1'/><path class='ob up' d='M131.4 77.9V92.4M128.3 86.6H131.4M131.4 79.8H134.5'/><path class='ob dn' d='M142.8 78.8V96.5M139.7 79.7H142.8M142.8 91.6H145.9'/><path class='ob up' d='M154.2 86.3V95.9M151.1 92.0H154.2M154.2 86.4H157.3'/><path class='ob up' d='M165.6 80.4V91.3M162.5 87.4H165.6M165.6 82.3H168.7'/><path class='ob dn' d='M177.0 77.5V86.2M173.9 84.6H177.0M177.0 85.0H180.1'/><path class='ob up' d='M188.4 81.7V89.5M185.3 85.5H188.4M188.4 84.1H191.5'/><path class='ob up' d='M199.8 71.8V84.5M196.7 84.5H199.8M199.8 72.6H202.9'/><path class='ob up' d='M211.2 59.3V88.3M208.1 74.0H211.2M211.2 61.7H214.3'/><path class='ob dn' d='M222.6 60.6V73.9M219.5 64.4H222.6M222.6 69.8H225.7'/><path class='ob up' d='M234.0 61.0V73.1M230.9 70.2H234.0M234.0 62.2H237.1'/><path class='ob up' d='M245.4 50.0V65.5M242.3 61.0H245.4M245.4 60.4H248.5'/><path class='ob up' d='M256.8 52.6V64.8M253.7 61.3H256.8M256.8 58.1H259.9'/><path class='ob up' d='M268.2 50.0V66.1M265.1 56.6H268.2M268.2 53.0H271.3'/><path class='ob dn' d='M279.6 47.0V60.9M276.5 52.3H279.6M279.6 59.8H282.7'/><path class='ob up' d='M291.0 45.5V59.8M287.9 58.6H291.0M291.0 46.0H294.1'/><path class='ob dn' d='M302.4 29.0V55.7M299.3 45.5H302.4M302.4 55.6H305.5'/><path class='ob up' d='M313.8 44.9V60.2M310.7 57.8H313.8M313.8 47.0H316.9'/><path class='ob up' d='M325.2 32.3V53.7M322.1 47.4H325.2M325.2 33.8H328.3'/><path class='ob up' d='M336.6 26.4V43.5M333.5 34.5H336.6M336.6 31.1H339.7'/><path class='ob up' d='M348.0 21.2V41.1M344.9 30.1H348.0M348.0 29.8H351.1'/><path class='ob dn' d='M359.4 21.5V72.9M356.3 30.2H359.4M359.4 62.0H362.5'/><path class='ob up' d='M370.8 49.3V64.3M367.7 62.0H370.8M370.8 57.8H373.9'/><path class='ob up' d='M382.2 52.6V58.8M379.1 57.2H382.2M382.2 53.9H385.3'/><path class='ob dn' d='M393.6 43.5V57.5M390.5 52.0H393.6M393.6 56.3H396.7'/><path class='ob dn' d='M405.0 52.9V60.0M401.9 54.1H405.0M405.0 57.0H408.1'/><path class='ob dn' d='M416.4 52.6V58.2M413.3 56.1H416.4M416.4 56.8H419.5'/><path class='ob up' d='M427.8 50.5V58.3M424.7 57.5H427.8M427.8 55.2H430.9'/><path class='ob up' d='M439.2 47.9V55.3M436.1 55.2H439.2M439.2 49.8H442.3'/><path class='ob dn' d='M450.6 44.3V51.1M447.5 48.4H450.6M450.6 49.9H453.7'/><path class='ob dn' d='M462.0 44.0V59.9M458.9 49.6H462.0M462.0 55.3H465.1'/><path class='ob dn' d='M473.4 53.6V60.5M470.3 55.1H473.4M473.4 60.3H476.5'/><path class='ob up' d='M484.8 52.6V61.6M481.7 60.7H484.8M484.8 55.8H487.9'/><path class='ob dn' d='M496.2 55.9V78.7M493.1 58.0H496.2M496.2 74.9H499.3'/><path class='ob up' d='M507.6 69.3V78.3M504.5 76.8H507.6M507.6 75.2H510.7'/><path class='ob dn' d='M519.0 74.2V88.4M515.9 74.6H519.0M519.0 84.4H522.1'/><path class='ob up' d='M530.4 82.0V91.4M527.3 85.9H530.4M530.4 84.3H533.5'/><path class='ob up' d='M541.8 72.7V86.0M538.7 84.0H541.8M541.8 72.7H544.9'/><path class='ob up' d='M553.2 56.7V74.5M550.1 73.2H553.2M553.2 65.2H556.3'/><path class='ob up' d='M564.6 51.4V73.0M561.5 65.2H564.6M564.6 53.7H567.7'/><path class='ob up' d='M576.0 8.0V58.7M572.9 53.8H576.0M576.0 8.8H579.1'/></g>
+  <text class='plab' x='579' y='23.0'>31.81</text>
+  <text class='xt' x='6.0' y='198' text-anchor='start'>12-29</text><text class='xt' x='291.0' y='198' text-anchor='middle'>06-30</text><text class='xt' x='576.0' y='198' text-anchor='end'>12-28</text>
+</svg></div>
+    <div class="sparkcol"><div class="sparklbl">daily &middot; ~70 sessions</div><svg viewBox="0 0 620 200" class="spark" preserveAspectRatio="none" role="img" aria-label="OHLC price and volume, last 70 sessions">
+  <g class="vols"><rect class='vb hot' x='3.5' y='180.6' width='5.0' height='19.4' rx='1'/><rect class='vb' x='11.7' y='184.1' width='5.0' height='15.9' rx='1'/><rect class='vb' x='20.0' y='193.9' width='5.0' height='6.1' rx='1'/><rect class='vb' x='28.3' y='192.6' width='5.0' height='7.4' rx='1'/><rect class='vb' x='36.5' y='191.2' width='5.0' height='8.8' rx='1'/><rect class='vb' x='44.8' y='196.6' width='5.0' height='3.4' rx='1'/><rect class='vb' x='53.0' y='193.3' width='5.0' height='6.7' rx='1'/><rect class='vb' x='61.3' y='195.1' width='5.0' height='4.9' rx='1'/><rect class='vb' x='69.6' y='191.6' width='5.0' height='8.4' rx='1'/><rect class='vb' x='77.8' y='193.4' width='5.0' height='6.6' rx='1'/><rect class='vb' x='86.1' y='191.2' width='5.0' height='8.8' rx='1'/><rect class='vb' x='94.3' y='191.9' width='5.0' height='8.1' rx='1'/><rect class='vb' x='102.6' y='193.0' width='5.0' height='7.0' rx='1'/><rect class='vb' x='110.9' y='196.7' width='5.0' height='3.3' rx='1'/><rect class='vb' x='119.1' y='194.5' width='5.0' height='5.5' rx='1'/><rect class='vb' x='127.4' y='189.1' width='5.0' height='10.9' rx='1'/><rect class='vb' x='135.6' y='196.7' width='5.0' height='3.3' rx='1'/><rect class='vb' x='143.9' y='189.5' width='5.0' height='10.5' rx='1'/><rect class='vb hot' x='152.2' y='175.2' width='5.0' height='24.8' rx='1'/><rect class='vb' x='160.4' y='185.5' width='5.0' height='14.5' rx='1'/><rect class='vb' x='168.7' y='190.2' width='5.0' height='9.8' rx='1'/><rect class='vb' x='177.0' y='192.5' width='5.0' height='7.5' rx='1'/><rect class='vb' x='185.2' y='191.2' width='5.0' height='8.8' rx='1'/><rect class='vb' x='193.5' y='194.7' width='5.0' height='5.3' rx='1'/><rect class='vb' x='201.7' y='187.7' width='5.0' height='12.3' rx='1'/><rect class='vb' x='210.0' y='192.8' width='5.0' height='7.2' rx='1'/><rect class='vb' x='218.3' y='191.8' width='5.0' height='8.2' rx='1'/><rect class='vb' x='226.5' y='194.2' width='5.0' height='5.8' rx='1'/><rect class='vb' x='234.8' y='190.8' width='5.0' height='9.2' rx='1'/><rect class='vb' x='243.0' y='191.8' width='5.0' height='8.2' rx='1'/><rect class='vb' x='251.3' y='185.6' width='5.0' height='14.4' rx='1'/><rect class='vb' x='259.6' y='187.5' width='5.0' height='12.5' rx='1'/><rect class='vb' x='267.8' y='187.5' width='5.0' height='12.5' rx='1'/><rect class='vb hot' x='276.1' y='179.9' width='5.0' height='20.1' rx='1'/><rect class='vb hot' x='284.3' y='170.6' width='5.0' height='29.4' rx='1'/><rect class='vb' x='292.6' y='185.8' width='5.0' height='14.2' rx='1'/><rect class='vb' x='300.9' y='184.1' width='5.0' height='15.9' rx='1'/><rect class='vb hot' x='309.1' y='180.6' width='5.0' height='19.4' rx='1'/><rect class='vb' x='317.4' y='189.2' width='5.0' height='10.8' rx='1'/><rect class='vb' x='325.6' y='187.5' width='5.0' height='12.5' rx='1'/><rect class='vb hot' x='333.9' y='182.9' width='5.0' height='17.1' rx='1'/><rect class='vb hot' x='342.2' y='171.5' width='5.0' height='28.5' rx='1'/><rect class='vb hot' x='350.4' y='182.5' width='5.0' height='17.5' rx='1'/><rect class='vb' x='358.7' y='187.8' width='5.0' height='12.2' rx='1'/><rect class='vb' x='367.0' y='185.6' width='5.0' height='14.4' rx='1'/><rect class='vb hot' x='375.2' y='174.8' width='5.0' height='25.2' rx='1'/><rect class='vb' x='383.5' y='183.5' width='5.0' height='16.5' rx='1'/><rect class='vb hot' x='391.7' y='180.6' width='5.0' height='19.4' rx='1'/><rect class='vb hot' x='400.0' y='149.1' width='5.0' height='50.9' rx='1'/><rect class='vb' x='408.3' y='189.6' width='5.0' height='10.4' rx='1'/><rect class='vb' x='416.5' y='186.4' width='5.0' height='13.6' rx='1'/><rect class='vb hot' x='424.8' y='180.6' width='5.0' height='19.4' rx='1'/><rect class='vb' x='433.0' y='186.4' width='5.0' height='13.6' rx='1'/><rect class='vb' x='441.3' y='191.0' width='5.0' height='9.0' rx='1'/><rect class='vb' x='449.6' y='187.7' width='5.0' height='12.3' rx='1'/><rect class='vb' x='457.8' y='187.1' width='5.0' height='12.9' rx='1'/><rect class='vb' x='466.1' y='189.9' width='5.0' height='10.1' rx='1'/><rect class='vb hot' x='474.3' y='142.0' width='5.0' height='58.0' rx='1'/><rect class='vb hot' x='482.6' y='165.8' width='5.0' height='34.2' rx='1'/><rect class='vb hot' x='490.9' y='181.9' width='5.0' height='18.1' rx='1'/><rect class='vb hot' x='499.1' y='176.3' width='5.0' height='23.7' rx='1'/><rect class='vb hot' x='507.4' y='178.8' width='5.0' height='21.2' rx='1'/><rect class='vb' x='515.6' y='186.4' width='5.0' height='13.6' rx='1'/><rect class='vb hot' x='523.9' y='170.9' width='5.0' height='29.1' rx='1'/><rect class='vb hot' x='532.2' y='175.6' width='5.0' height='24.4' rx='1'/><rect class='vb' x='540.4' y='184.7' width='5.0' height='15.3' rx='1'/><rect class='vb hot' x='548.7' y='142.0' width='5.0' height='58.0' rx='1'/><rect class='vb hot' x='557.0' y='146.6' width='5.0' height='53.4' rx='1'/><rect class='vb hot' x='565.2' y='176.0' width='5.0' height='24.0' rx='1'/><rect class='vb' x='573.5' y='195.6' width='5.0' height='4.4' rx='1'/></g>
+  <line class='pivot' x1='6' y1='8.0' x2='576' y2='8.0'/><text class='pivlab' x='579' y='11.0'>pivot 31.98</text>
+  <g class="obars"><path class='ob dn' d='M6.0 75.8V80.5M3.7 79.2H6.0M6.0 80.4H8.3'/><path class='ob up' d='M14.3 69.1V79.1M12.0 77.9H14.3M14.3 70.3H16.5'/><path class='ob dn' d='M22.5 70.4V76.6M20.2 70.5H22.5M22.5 74.3H24.8'/><path class='ob dn' d='M30.8 70.6V77.7M28.5 74.3H30.8M30.8 75.0H33.1'/><path class='ob up' d='M39.0 72.0V77.2M36.8 76.8H39.0M39.0 75.9H41.3'/><path class='ob up' d='M47.3 69.8V76.1M45.0 75.9H47.3M47.3 71.2H49.6'/><path class='ob up' d='M55.6 68.4V73.3M53.3 71.7H55.6M55.6 68.9H57.8'/><path class='ob up' d='M63.8 66.6V74.0M61.6 69.1H63.8M63.8 67.8H66.1'/><path class='ob up' d='M72.1 65.4V72.1M69.8 71.3H72.1M72.1 67.5H74.4'/><path class='ob dn' d='M80.3 67.1V72.8M78.1 67.5H80.3M80.3 68.1H82.6'/><path class='ob up' d='M88.6 61.3V68.0M86.3 66.2H88.6M88.6 61.3H90.9'/><path class='ob dn' d='M96.9 61.3V67.3M94.6 63.2H96.9M96.9 65.2H99.1'/><path class='ob dn' d='M105.1 60.3V66.2M102.9 63.5H105.1M105.1 65.2H107.4'/><path class='ob up' d='M113.4 65.4V70.0M111.1 66.6H113.4M113.4 66.2H115.7'/><path class='ob dn' d='M121.7 61.5V68.9M119.4 67.4H121.7M121.7 68.3H123.9'/><path class='ob up' d='M129.9 59.9V68.6M127.6 67.8H129.9M129.9 60.4H132.2'/><path class='ob dn' d='M138.2 59.9V67.3M135.9 60.7H138.2M138.2 64.3H140.4'/><path class='ob dn' d='M146.4 63.4V69.1M144.2 64.0H146.4M146.4 68.9H148.7'/><path class='ob dn' d='M154.7 60.1V79.8M152.4 70.1H154.7M154.7 75.9H157.0'/><path class='ob dn' d='M163.0 74.6V82.7M160.7 75.9H163.0M163.0 76.1H165.2'/><path class='ob dn' d='M171.2 74.1V80.3M168.9 75.8H171.2M171.2 79.3H173.5'/><path class='ob dn' d='M179.5 76.7V81.4M177.2 77.6H179.5M179.5 79.3H181.8'/><path class='ob dn' d='M187.7 73.6V80.2M185.5 77.8H187.7M187.7 79.2H190.0'/><path class='ob dn' d='M196.0 75.0V78.9M193.7 75.7H196.0M196.0 78.0H198.3'/><path class='ob dn' d='M204.3 77.0V83.5M202.0 77.0H204.3M204.3 83.3H206.5'/><path class='ob up' d='M212.5 79.4V84.3M210.2 83.8H212.5M212.5 83.5H214.8'/><path class='ob up' d='M220.8 81.3V85.1M218.5 84.5H220.8M220.8 84.5H223.1'/><path class='ob up' d='M229.0 78.4V85.0M226.8 81.4H229.0M229.0 79.9H231.3'/><path class='ob up' d='M237.3 77.0V82.2M235.0 80.1H237.3M237.3 78.0H239.6'/><path class='ob up' d='M245.6 72.2V79.6M243.3 79.5H245.6M245.6 76.8H247.8'/><path class='ob dn' d='M253.8 76.9V85.0M251.6 80.0H253.8M253.8 83.7H256.1'/><path class='ob dn' d='M262.1 81.0V87.4M259.8 82.4H262.1M262.1 86.3H264.4'/><path class='ob up' d='M270.3 81.6V86.8M268.1 86.3H270.3M270.3 83.0H272.6'/><path class='ob dn' d='M278.6 82.8V93.1M276.3 82.8H278.6M278.6 91.1H280.9'/><path class='ob dn' d='M286.9 91.5V109.7M284.6 92.9H286.9M286.9 104.3H289.1'/><path class='ob up' d='M295.1 101.9V107.7M292.9 107.0H295.1M295.1 104.9H297.4'/><path class='ob up' d='M303.4 101.0V107.7M301.1 105.7H303.4M303.4 102.4H305.7'/><path class='ob dn' d='M311.7 96.2V109.2M309.4 104.7H311.7M311.7 105.8H313.9'/><path class='ob up' d='M319.9 98.0V102.8M317.6 102.8H319.9M319.9 98.0H322.2'/><path class='ob dn' d='M328.2 97.9V105.6M325.9 97.9H328.2M328.2 104.7H330.4'/><path class='ob dn' d='M336.4 103.3V113.9M334.2 103.8H336.4M336.4 111.9H338.7'/><path class='ob dn' d='M344.7 113.3V121.9M342.4 114.2H344.7M344.7 117.9H347.0'/><path class='ob dn' d='M353.0 116.5V123.7M350.7 117.9H353.0M353.0 120.4H355.2'/><path class='ob up' d='M361.2 114.1V120.4M358.9 120.0H361.2M361.2 118.3H363.5'/><path class='ob dn' d='M369.5 113.8V120.2M367.2 116.5H369.5M369.5 117.9H371.8'/><path class='ob dn' d='M377.7 118.8V122.8M375.5 120.1H377.7M377.7 122.5H380.0'/><path class='ob up' d='M386.0 114.6V120.9M383.7 117.8H386.0M386.0 116.8H388.3'/><path class='ob dn' d='M394.3 116.1V123.2M392.0 120.7H394.3M394.3 121.5H396.5'/><path class='ob up' d='M402.5 119.0V128.0M400.2 123.3H402.5M402.5 120.2H404.8'/><path class='ob dn' d='M410.8 115.6V120.0M408.5 116.9H410.8M410.8 117.8H413.1'/><path class='ob up' d='M419.0 114.9V120.2M416.8 117.4H419.0M419.0 115.6H421.3'/><path class='ob up' d='M427.3 108.4V117.6M425.0 114.2H427.3M427.3 112.3H429.6'/><path class='ob dn' d='M435.6 110.6V113.0M433.3 110.7H435.6M435.6 112.5H437.8'/><path class='ob up' d='M443.8 107.5V113.8M441.6 110.8H443.8M443.8 109.1H446.1'/><path class='ob up' d='M452.1 101.1V113.0M449.8 109.3H452.1M452.1 101.1H454.4'/><path class='ob up' d='M460.3 100.0V103.1M458.1 101.8H460.3M460.3 101.1H462.6'/><path class='ob dn' d='M468.6 98.3V103.7M466.3 101.2H468.6M468.6 102.7H470.9'/><path class='ob up' d='M476.9 78.0V92.6M474.6 84.0H476.9M476.9 80.8H479.1'/><path class='ob dn' d='M485.1 78.9V89.1M482.9 80.0H485.1M485.1 85.0H487.4'/><path class='ob dn' d='M493.4 84.2V91.9M491.1 84.2H493.4M493.4 90.3H495.7'/><path class='ob dn' d='M501.7 87.5V93.8M499.4 90.3H501.7M501.7 92.1H503.9'/><path class='ob dn' d='M509.9 88.9V97.8M507.6 93.5H509.9M509.9 97.8H512.2'/><path class='ob up' d='M518.2 94.9V101.6M515.9 96.5H518.2M518.2 96.3H520.4'/><path class='ob up' d='M526.4 70.4V92.3M524.2 91.4H526.4M526.4 70.4H528.7'/><path class='ob dn' d='M534.7 70.6V76.3M532.4 73.1H534.7M534.7 73.7H537.0'/><path class='ob up' d='M543.0 70.4V80.9M540.7 73.9H543.0M543.0 73.7H545.2'/><path class='ob up' d='M551.2 8.0V9.5M548.9 9.2H551.2M551.2 8.6H553.5'/><path class='ob dn' d='M559.5 8.4V9.2M557.2 8.6H559.5M559.5 9.1H561.8'/><path class='ob up' d='M567.7 8.5V9.3M565.5 9.1H567.7M567.7 8.8H570.0'/><path class='ob up' d='M576.0 9.0V9.2M573.7 9.1H576.0M576.0 9.1H578.3'/></g>
+  <text class='plab' x='579' y='23.0'>31.81</text>
+  <text class='xt' x='6.0' y='198' text-anchor='start'>09-18</text><text class='xt' x='295.1' y='198' text-anchor='middle'>11-06</text><text class='xt' x='576.0' y='198' text-anchor='end'>12-28</text>
+</svg></div>
+  </div>
+</article></section><section><h2>Watch — streak not confirmed</h2><p class='empty'>Nothing cleared this bar for this scan.</p></section>
+<p class='note'>Set aside as data anomalies (2-week volume &#8805; 6&#215; baseline &#8212; typically a split, new listing, or buyout): CRTO.</p>
+<footer>
+  Source: hawkeyecharts.com pattern API (Stage-2 Pocket Pivot, Episodic Pivot, Power Trend, 52-Week High Breakout,
+  VCP + Vol Surge, Follow-Through Day), de-duplicated. Volume math is computed here from daily bars:
+  weeks are 5-session blocks; a week is "elevated" when its average volume &#8805; 1.5&#215; the ~10-week baseline
+  (the baseline sits before the lookback window); <code>last-day pop</code> = last session / prior 20.
+  Charts show ~52 weeks (left) and ~70 sessions (right) as OHLC bars &#8212; green when the close &#8805; the open, red otherwise;
+  blue volume bars mark weeks/days &#8805; 1.5&#215; that baseline; dashed line is the pivot.
+  Educational only &#8212; not financial advice.
+</footer>
+</div>
